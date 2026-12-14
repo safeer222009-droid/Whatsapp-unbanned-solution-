@@ -1,0 +1,3165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WA Account Support – Independent Account Review Service</title>
+    <meta name="description" content="Independent WhatsApp account support and ban review service. Submit your account details and request a review for restricted, suspended, or banned accounts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --white: #ffffff;
+            --green-primary: #1a8a5a;
+            --green-dark: #0f5c3e;
+            --green-light: #e8f5ee;
+            --green-pale: #f0faf5;
+            --black: #1a1a1a;
+            --gray-dark: #2d2d2d;
+            --gray-mid: #6b7280;
+            --gray-light: #e5e7eb;
+            --gray-pale: #f3f4f6;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --max-width: 1200px;
+            --header-height: 70px;
+        }
+
+        /* ===== Reset & Base ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font);
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+            font-family: var(--font);
+            border: none;
+            background: none;
+        }
+        input,
+        select,
+        textarea {
+            font-family: var(--font);
+            font-size: 1rem;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--gray-pale);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--green-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--green-dark);
+        }
+
+        /* ===== Utilities ===== */
+        .section-padding {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            color: var(--black);
+        }
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--gray-mid);
+            max-width: 640px;
+            margin-bottom: 40px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .tag {
+            display: inline-block;
+            background: var(--green-light);
+            color: var(--green-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 14px;
+            border-radius: 50px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            font-weight: 600;
+            font-size: 1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .btn-primary {
+            background: var(--green-primary);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(26, 138, 90, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 138, 90, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--green-primary);
+            border-color: var(--green-primary);
+        }
+        .btn-outline:hover {
+            background: var(--green-primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(26, 138, 90, 0.2);
+        }
+        .btn-white {
+            background: var(--white);
+            color: var(--green-primary);
+        }
+        .btn-white:hover {
+            background: var(--green-light);
+            transform: translateY(-2px);
+        }
+        .btn-sm {
+            padding: 10px 22px;
+            font-size: 0.9rem;
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ===== Glassmorphism (selective) ===== */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== Disclaimer Bar ===== */
+        .disclaimer-bar {
+            background: var(--gray-pale);
+            padding: 10px 0;
+            font-size: 0.75rem;
+            color: var(--gray-mid);
+            text-align: center;
+            border-bottom: 1px solid var(--gray-light);
+            letter-spacing: 0.01em;
+        }
+        .disclaimer-bar strong {
+            color: var(--gray-dark);
+        }
+
+        /* ===== Header / Navigation ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            box-shadow: var(--shadow-sm);
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+        }
+        .logo i {
+            font-size: 1.5rem;
+        }
+        .logo span {
+            color: var(--black);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-dark);
+            padding: 8px 14px;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--green-primary);
+            background: var(--green-light);
+        }
+        .nav-links a.cta-nav {
+            background: var(--green-primary);
+            color: var(--white);
+            padding: 8px 20px;
+        }
+        .nav-links a.cta-nav:hover {
+            background: var(--green-dark);
+            color: var(--white);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background: var(--black);
+            border-radius: 4px;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile nav overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .mobile-nav-overlay.open {
+            display: block;
+        }
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            max-width: 80vw;
+            height: 100%;
+            background: var(--white);
+            z-index: 1001;
+            padding: 30px 24px;
+            box-shadow: var(--shadow-lg);
+            transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .mobile-nav.open {
+            right: 0;
+        }
+        .mobile-nav .logo {
+            margin-bottom: 30px;
+        }
+        .mobile-nav .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--gray-mid);
+            background: none;
+            border: none;
+            padding: 6px;
+        }
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mobile-nav ul a {
+            display: block;
+            padding: 12px 16px;
+            font-weight: 500;
+            color: var(--gray-dark);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .mobile-nav ul a:hover {
+            background: var(--green-light);
+            color: var(--green-primary);
+        }
+        .mobile-nav ul a.cta-nav {
+            background: var(--green-primary);
+            color: var(--white);
+            margin-top: 8px;
+            text-align: center;
+        }
+        .mobile-nav ul a.cta-nav:hover {
+            background: var(--green-dark);
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            padding: 60px 0 80px;
+            background: linear-gradient(165deg, var(--white) 0%, var(--green-pale) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            color: var(--black);
+        }
+        .hero-content h1 .highlight {
+            color: var(--green-primary);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray-mid);
+            max-width: 520px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        .hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 32px;
+            font-size: 0.85rem;
+            color: var(--gray-mid);
+        }
+        .hero-trust i {
+            color: var(--green-primary);
+            margin-right: 6px;
+        }
+
+        /* Hero illustration (abstract messaging) */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-illustration {
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 1/0.9;
+            position: relative;
+        }
+        .chat-bubble {
+            position: absolute;
+            background: var(--white);
+            border-radius: 20px 20px 20px 4px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+            font-size: 0.85rem;
+            max-width: 200px;
+            animation: floatBubble 6s ease-in-out infinite;
+        }
+        .chat-bubble:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .chat-bubble:nth-child(2) {
+            top: 40%;
+            right: 5%;
+            animation-delay: 1.5s;
+            border-radius: 20px 20px 4px 20px;
+            background: var(--green-primary);
+            color: var(--white);
+        }
+        .chat-bubble:nth-child(3) {
+            bottom: 15%;
+            left: 15%;
+            animation-delay: 3s;
+            border-radius: 20px 20px 20px 4px;
+            max-width: 160px;
+        }
+        .chat-bubble .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green-primary);
+            margin-right: 4px;
+            animation: pulseDot 1.4s ease-in-out infinite;
+        }
+        .chat-bubble .dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .chat-bubble .dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .chat-bubble:nth-child(2) .dot {
+            background: var(--white);
+        }
+
+        @keyframes floatBubble {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        @keyframes pulseDot {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(0.9);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        /* Hero shape */
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(26, 138, 90, 0.04);
+            pointer-events: none;
+        }
+        .hero-shape.s1 {
+            width: 400px;
+            height: 400px;
+            top: -150px;
+            right: -100px;
+        }
+        .hero-shape.s2 {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            left: -50px;
+            background: rgba(26, 138, 90, 0.06);
+        }
+
+        /* ===== Form Multi-Step ===== */
+        .form-section {
+            background: var(--white);
+            padding: 80px 0;
+        }
+        .form-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 48px 52px;
+            border: 1px solid var(--gray-light);
+            position: relative;
+        }
+        .form-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .form-progress::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: var(--gray-light);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .form-progress .step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1;
+            background: var(--white);
+            padding: 0 8px;
+        }
+        .form-progress .step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gray-light);
+            color: var(--gray-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        .form-progress .step-num.active {
+            background: var(--green-primary);
+            color: var(--white);
+            border-color: var(--green-primary);
+        }
+        .form-progress .step-num.done {
+            background: var(--green-light);
+            color: var(--green-primary);
+            border-color: var(--green-primary);
+        }
+        .form-progress .step-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gray-mid);
+            display: none;
+        }
+        .form-step {
+            display: none;
+            animation: fadeUp 0.4s ease;
+        }
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-step h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .form-step .step-desc {
+            color: var(--gray-mid);
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            color: var(--gray-dark);
+        }
+        .form-group label .required {
+            color: #e74c3c;
+            margin-left: 2px;
+        }
+        .form-group .hint {
+            font-size: 0.8rem;
+            color: var(--gray-mid);
+            margin-top: 4px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            transition: var(--transition);
+            font-size: 1rem;
+            color: var(--black);
+            appearance: auto;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--green-primary);
+            box-shadow: 0 0 0 4px rgba(26, 138, 90, 0.1);
+        }
+        .form-control.error {
+            border-color: #e74c3c;
+        }
+        .form-control.error:focus {
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1);
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        select.form-control {
+            cursor: pointer;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-error-msg {
+            font-size: 0.8rem;
+            color: #e74c3c;
+            margin-top: 4px;
+            display: none;
+        }
+        .form-error-msg.show {
+            display: block;
+        }
+
+        /* Step 2 cards */
+        .status-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .status-card {
+            padding: 16px 14px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .status-card:hover {
+            border-color: var(--green-primary);
+            background: var(--green-pale);
+        }
+        .status-card.selected {
+            border-color: var(--green-primary);
+            background: var(--green-light);
+            color: var(--green-primary);
+            box-shadow: 0 0 0 3px rgba(26, 138, 90, 0.15);
+        }
+        .status-card i {
+            display: block;
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            color: var(--green-primary);
+        }
+
+        .duration-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .duration-options .dur-btn {
+            padding: 8px 18px;
+            border: 2px solid var(--gray-light);
+            border-radius: 50px;
+            background: var(--white);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .duration-options .dur-btn:hover {
+            border-color: var(--green-primary);
+        }
+        .duration-options .dur-btn.selected {
+            border-color: var(--green-primary);
+            background: var(--green-light);
+            color: var(--green-primary);
+        }
+
+        /* Step 4 pricing card */
+        .pricing-card-form {
+            background: var(--green-pale);
+            border-radius: var(--radius);
+            padding: 30px 32px;
+            border: 2px solid var(--green-light);
+            margin: 16px 0 24px;
+        }
+        .pricing-card-form .price-big {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--green-primary);
+        }
+        .pricing-card-form .price-label {
+            font-size: 0.9rem;
+            color: var(--gray-mid);
+        }
+        .pricing-card-form ul {
+            list-style: none;
+            margin: 16px 0 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 16px;
+        }
+        .pricing-card-form ul li {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .pricing-card-form ul li i {
+            color: var(--green-primary);
+            font-size: 0.8rem;
+        }
+        .pricing-disclaimer {
+            font-size: 0.8rem;
+            color: var(--gray-mid);
+            background: var(--gray-pale);
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            margin: 12px 0 20px;
+            border-left: 3px solid var(--green-primary);
+        }
+
+        .form-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 32px;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .form-nav .btn {
+            min-width: 120px;
+        }
+
+        /* ===== Payment Section ===== */
+        .payment-section {
+            display: none;
+            padding: 80px 0;
+            background: var(--gray-pale);
+        }
+        .payment-section.active {
+            display: block;
+        }
+        .payment-card {
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 40px 44px;
+            border: 1px solid var(--gray-light);
+        }
+        .payment-card .price-display {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--green-primary);
+        }
+        .payment-card .order-id {
+            font-size: 0.9rem;
+            color: var(--gray-mid);
+            background: var(--gray-pale);
+            padding: 6px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 8px 0 16px;
+        }
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .payment-option {
+            padding: 16px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: default;
+            background: var(--white);
+        }
+        .payment-option i {
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 6px;
+            color: var(--green-primary);
+        }
+        .payment-option:hover {
+            border-color: var(--green-primary);
+            background: var(--green-pale);
+        }
+        .payment-option .badge {
+            font-size: 0.7rem;
+            background: var(--green-light);
+            color: var(--green-primary);
+            padding: 2px 10px;
+            border-radius: 50px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+        .payment-status {
+            margin-top: 24px;
+            padding: 18px;
+            border-radius: var(--radius-sm);
+            background: var(--gray-pale);
+            text-align: center;
+            font-weight: 500;
+            color: var(--gray-mid);
+        }
+        .payment-status .pending {
+            color: #f39c12;
+        }
+        .payment-status .verified {
+            color: var(--green-primary);
+        }
+
+        /* ===== Order Tracking ===== */
+        .track-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .track-card {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--gray-pale);
+            border-radius: var(--radius);
+            padding: 36px 40px;
+            border: 1px solid var(--gray-light);
+        }
+        .track-card .form-row {
+            grid-template-columns: 1fr 1fr;
+        }
+        .track-status-display {
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-light);
+            display: none;
+        }
+        .track-status-display.show {
+            display: block;
+        }
+        .track-status-display .status-badge {
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .status-badge.pending {
+            background: #fef3c7;
+            color: #b45309;
+        }
+        .status-badge.verified {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-badge.info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .status-badge.preparation {
+            background: #fce4ec;
+            color: #b91c1c;
+        }
+        .status-badge.submitted {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+        .status-badge.waiting {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .status-badge.completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-badge.required {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ===== Service Sections ===== */
+        .service-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .service-section.alt {
+            background: var(--green-pale);
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 60px;
+            align-items: start;
+        }
+        .service-grid .text-content h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .service-grid .text-content p {
+            color: var(--gray-mid);
+            margin-bottom: 14px;
+            line-height: 1.8;
+        }
+        .service-grid .text-content ul {
+            list-style: none;
+            padding: 0;
+        }
+        .service-grid .text-content ul li {
+            padding: 6px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--gray-dark);
+        }
+        .service-grid .text-content ul li i {
+            color: var(--green-primary);
+            margin-top: 3px;
+            font-size: 0.9rem;
+        }
+
+        .duration-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .duration-card {
+            background: var(--white);
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius-sm);
+            padding: 14px 8px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .duration-card:hover {
+            border-color: var(--green-primary);
+            background: var(--green-pale);
+        }
+        .duration-card .dur-label {
+            font-weight: 400;
+            color: var(--gray-mid);
+            font-size: 0.75rem;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* ===== Timeline ===== */
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            position: relative;
+            margin: 30px 0 10px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 32px;
+            left: 30px;
+            right: 30px;
+            height: 3px;
+            background: var(--gray-light);
+            z-index: 0;
+        }
+        .timeline-item {
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 6px;
+        }
+        .timeline-item .tl-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 3px solid var(--green-primary);
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .timeline-item .tl-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--gray-mid);
+            max-width: 80px;
+            margin: 0 auto;
+            line-height: 1.3;
+        }
+        .timeline-item.active .tl-num {
+            background: var(--green-primary);
+            color: var(--white);
+            box-shadow: 0 0 0 6px rgba(26, 138, 90, 0.15);
+        }
+        .timeline-item.active .tl-label {
+            color: var(--green-primary);
+            font-weight: 600;
+        }
+
+        /* ===== Pricing ===== */
+        .pricing-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        .pricing-card {
+            background: var(--white);
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+        }
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--green-primary);
+        }
+        .pricing-card.featured {
+            border-color: var(--green-primary);
+            background: var(--green-pale);
+            box-shadow: var(--shadow-md);
+        }
+        .pricing-card .plan-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gray-dark);
+        }
+        .pricing-card .plan-price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--green-primary);
+            margin: 10px 0 4px;
+        }
+        .pricing-card .plan-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray-mid);
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 20px 0 24px;
+            text-align: left;
+        }
+        .pricing-card ul li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        .pricing-card ul li i {
+            color: var(--green-primary);
+            width: 18px;
+            text-align: center;
+        }
+        .pricing-card .badge-featured {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--green-primary);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 4px 18px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .pricing-disclaimer-global {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--gray-mid);
+            margin-top: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-section {
+            padding: 80px 0;
+            background: var(--gray-pale);
+        }
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--gray-light);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            border-color: var(--green-primary);
+        }
+        .faq-question {
+            padding: 18px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--black);
+            background: none;
+            width: 100%;
+            text-align: left;
+            gap: 16px;
+            transition: var(--transition);
+        }
+        .faq-question:hover {
+            color: var(--green-primary);
+        }
+        .faq-question i {
+            flex-shrink: 0;
+            transition: var(--transition);
+            color: var(--gray-mid);
+            font-size: 1.1rem;
+        }
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+            color: var(--green-primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.3s ease;
+            padding: 0 22px;
+            color: var(--gray-mid);
+            line-height: 1.7;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 400px;
+            padding: 0 22px 22px;
+        }
+
+        /* ===== Security ===== */
+        .security-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .security-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px 60px;
+            align-items: center;
+        }
+        .security-grid ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 20px;
+        }
+        .security-grid ul li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+            padding: 6px 0;
+        }
+        .security-grid ul li i {
+            color: var(--green-primary);
+            width: 20px;
+            text-align: center;
+        }
+        .security-warning {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            color: #92400e;
+            margin-top: 20px;
+        }
+
+        /* ===== Contact ===== */
+        .contact-section {
+            padding: 80px 0;
+            background: var(--green-pale);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .contact-info p {
+            color: var(--gray-mid);
+            margin-bottom: 20px;
+        }
+        .contact-info .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 0;
+            color: var(--gray-dark);
+        }
+        .contact-info .contact-item i {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--green-primary);
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .contact-form .form-group {
+            margin-bottom: 18px;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: var(--black);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 50px 0 30px;
+        }
+        footer .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        footer .logo {
+            color: var(--white);
+        }
+        footer .logo span {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        footer p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 300px;
+            margin-top: 10px;
+        }
+        footer h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+        footer ul {
+            list-style: none;
+        }
+        footer ul li {
+            margin-bottom: 8px;
+        }
+        footer ul a {
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        footer ul a:hover {
+            color: var(--white);
+        }
+        footer .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== Floating support ===== */
+        .floating-support {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 500;
+        }
+        .floating-support .support-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--green-primary);
+            color: var(--white);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(26, 138, 90, 0.35);
+            transition: var(--transition);
+            border: none;
+        }
+        .floating-support .support-btn:hover {
+            transform: scale(1.08);
+            background: var(--green-dark);
+        }
+
+        /* ===== Scroll reveal ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== Toast notifications ===== */
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+            width: 100%;
+        }
+        .toast {
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid var(--green-primary);
+            animation: slideInRight 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+        .toast.error {
+            border-left-color: #e74c3c;
+        }
+        .toast.success {
+            border-left-color: var(--green-primary);
+        }
+        .toast i {
+            font-size: 1.2rem;
+        }
+        .toast.error i {
+            color: #e74c3c;
+        }
+        .toast.success i {
+            color: var(--green-primary);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-trust {
+                justify-content: center;
+            }
+            .hero-visual {
+                order: -1;
+            }
+            .hero-illustration {
+                max-width: 320px;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            footer .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .form-wrapper {
+                padding: 30px 24px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .status-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            .pricing-card-form ul {
+                grid-template-columns: 1fr;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+            .service-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .timeline {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            .timeline::before {
+                display: none;
+            }
+            .timeline-item {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-align: left;
+                width: 100%;
+            }
+            .timeline-item .tl-num {
+                margin: 0;
+                flex-shrink: 0;
+            }
+            .timeline-item .tl-label {
+                max-width: none;
+                margin: 0;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .security-grid ul {
+                grid-template-columns: 1fr;
+            }
+            .payment-card {
+                padding: 28px 20px;
+            }
+            .payment-options {
+                grid-template-columns: 1fr 1fr;
+            }
+            .track-card {
+                padding: 24px 20px;
+            }
+            .track-card .form-row {
+                grid-template-columns: 1fr;
+            }
+            footer .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .form-progress .step-label {
+                display: none;
+            }
+            .form-progress .step-indicator {
+                padding: 0 4px;
+            }
+            .form-progress .step-num {
+                width: 34px;
+                height: 34px;
+                font-size: 0.75rem;
+            }
+            .status-cards {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .status-card {
+                font-size: 0.8rem;
+                padding: 12px 8px;
+            }
+            .hero-illustration {
+                max-width: 220px;
+            }
+            .chat-bubble {
+                font-size: 0.7rem;
+                padding: 10px 14px;
+                max-width: 130px;
+            }
+            .chat-bubble:nth-child(1) {
+                top: 5%;
+                left: 0;
+            }
+            .chat-bubble:nth-child(2) {
+                top: 35%;
+                right: 0;
+            }
+            .chat-bubble:nth-child(3) {
+                bottom: 10%;
+                left: 5%;
+                max-width: 110px;
+            }
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+            .form-wrapper {
+                padding: 20px 16px;
+            }
+            .pricing-card-form {
+                padding: 20px 16px;
+            }
+            .pricing-card-form .price-big {
+                font-size: 2rem;
+            }
+            .duration-options {
+                gap: 6px;
+            }
+            .duration-options .dur-btn {
+                font-size: 0.75rem;
+                padding: 6px 14px;
+            }
+            .payment-options {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .payment-option {
+                padding: 12px 8px;
+                font-size: 0.8rem;
+            }
+            .floating-support .support-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .status-cards {
+                grid-template-columns: 1fr;
+            }
+            .form-progress .step-num {
+                width: 28px;
+                height: 28px;
+                font-size: 0.65rem;
+            }
+        }
+
+        /* ===== Loading spinner ===== */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--gray-light);
+            border-top-color: var(--green-primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== Misc ===== */
+        .hidden {
+            display: none !important;
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .gap-8 {
+            gap: 8px;
+        }
+
+        /* Phone number display */
+        .phone-preview {
+            background: var(--gray-pale);
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-family: monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-top: 6px;
+            display: inline-block;
+            border: 1px dashed var(--green-light);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== DISCLAIMER BAR ===== -->
+    <div class="disclaimer-bar">
+        <div class="container">
+            <strong>Independent account-support service.</strong> Not affiliated with WhatsApp or Meta. Account reviews and reinstatement are subject to WhatsApp’s policies and decisions.
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fab fa-whatsapp"></i> WA <span>Account Support</span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero" class="active">Home</a></li>
+                    <li><a href="#form-section">Account Review</a></li>
+                    <li><a href="#permanent">Permanent</a></li>
+                    <li><a href="#temporary">Temporary</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#track">Track Request</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#form-section" class="cta-nav">Get Started</a></li>
+                </ul>
+            </nav>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== MOBILE NAV OVERLAY ===== -->
+    <div class="mobile-nav-overlay" id="mobileOverlay"></div>
+    <div class="mobile-nav" id="mobileNav">
+        <button class="close-btn" id="mobileClose" aria-label="Close menu">&times;</button>
+        <a href="#" class="logo"><i class="fab fa-whatsapp"></i> WA <span>Account Support</span></a>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#form-section">Account Review</a></li>
+            <li><a href="#permanent">Permanent Restriction</a></li>
+            <li><a href="#temporary">Temporary Restriction</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#track">Track Request</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#form-section" class="cta-nav">Get Started</a></li>
+        </ul>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-shape s1"></div>
+        <div class="hero-shape s2"></div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <span class="tag"><i class="fas fa-shield-alt"></i> Independent Support</span>
+                    <h1>WhatsApp <span class="highlight">Account Support</span></h1>
+                    <p>Submit your account details and request a review for a restricted, suspended, or banned account.</p>
+                    <div class="hero-buttons">
+                        <a href="#form-section" class="btn btn-primary"><i class="fas fa-pen-to-square"></i> Request Account Review</a>
+                        <a href="#how-it-works" class="btn btn-outline"><i class="fas fa-circle-info"></i> How It Works</a>
+                    </div>
+                    <div class="hero-trust">
+                        <span><i class="fas fa-lock"></i> Secure form submission</span>
+                        <span><i class="fas fa-user-check"></i> Manual review process</span>
+                        <span><i class="fas fa-tag"></i> Transparent pricing</span>
+                        <span><i class="fas fa-scale-balanced"></i> No guaranteed reinstatement</span>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-illustration">
+                        <div class="chat-bubble">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span style="display:block;margin-top:6px;font-weight:500;">Checking status...</span>
+                        </div>
+                        <div class="chat-bubble">
+                            <i class="fas fa-check-circle" style="margin-right:6px;"></i> Review submitted
+                        </div>
+                        <div class="chat-bubble">
+                            <i class="fas fa-clock" style="margin-right:6px;"></i> Awaiting response
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FORM SECTION ===== -->
+    <section class="form-section" id="form-section">
+        <div class="container">
+            <div class="text-center reveal">
+                <span class="tag"><i class="fas fa-clipboard-list"></i> Account Review</span>
+                <h2 class="section-title">Submit Your Review Request</h2>
+                <p class="section-subtitle mx-auto">Complete the steps below to provide the information needed for your account review assistance.</p>
+            </div>
+
+            <div class="form-wrapper reveal">
+                <!-- Progress -->
+                <div class="form-progress" id="formProgress">
+                    <div class="step-indicator">
+                        <span class="step-num active" data-step="1">1</span>
+                        <span class="step-label">Account</span>
+                    </div>
+                    <div class="step-indicator">
+                        <span class="step-num" data-step="2">2</span>
+                        <span class="step-label">Status</span>
+                    </div>
+                    <div class="step-indicator">
+                        <span class="step-num" data-step="3">3</span>
+                        <span class="step-label">Details</span>
+                    </div>
+                    <div class="step-indicator">
+                        <span class="step-num" data-step="4">4</span>
+                        <span class="step-label">Review</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1 -->
+                <div class="form-step active" data-step="1">
+                    <h3><i class="fas fa-phone" style="color:var(--green-primary);margin-right:10px;"></i> Account Details</h3>
+                    <p class="step-desc">Provide your WhatsApp account information to begin the review process.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Country <span class="required">*</span></label>
+                            <select class="form-control" id="countrySelect">
+                                <option value="">Select Country</option>
+                                <option value="PK">Pakistan (+92)</option>
+                                <option value="IN">India (+91)</option>
+                                <option value="US">United States (+1)</option>
+                                <option value="GB">United Kingdom (+44)</option>
+                                <option value="AE">United Arab Emirates (+971)</option>
+                                <option value="SA">Saudi Arabia (+966)</option>
+                                <option value="QA">Qatar (+974)</option>
+                                <option value="KW">Kuwait (+965)</option>
+                                <option value="OM">Oman (+968)</option>
+                                <option value="BH">Bahrain (+973)</option>
+                                <option value="TR">Turkey (+90)</option>
+                                <option value="MY">Malaysia (+60)</option>
+                                <option value="ID">Indonesia (+62)</option>
+                                <option value="CA">Canada (+1)</option>
+                                <option value="AU">Australia (+61)</option>
+                                <option value="DE">Germany (+49)</option>
+                                <option value="FR">France (+33)</option>
+                                <option value="IT">Italy (+39)</option>
+                                <option value="ES">Spain (+34)</option>
+                                <option value="ZA">South Africa (+27)</option>
+                                <option value="AF">Afghanistan (+93)</option>
+                                <option value="AL">Albania (+355)</option>
+                                <option value="DZ">Algeria (+213)</option>
+                                <option value="AR">Argentina (+54)</option>
+                                <option value="AM">Armenia (+374)</option>
+                                <option value="AT">Austria (+43)</option>
+                                <option value="AZ">Azerbaijan (+994)</option>
+                                <option value="BD">Bangladesh (+880)</option>
+                                <option value="BY">Belarus (+375)</option>
+                                <option value="BE">Belgium (+32)</option>
+                                <option value="BO">Bolivia (+591)</option>
+                                <option value="BA">Bosnia (+387)</option>
+                                <option value="BR">Brazil (+55)</option>
+                                <option value="BG">Bulgaria (+359)</option>
+                                <option value="KH">Cambodia (+855)</option>
+                                <option value="CL">Chile (+56)</option>
+                                <option value="CN">China (+86)</option>
+                                <option value="CO">Colombia (+57)</option>
+                                <option value="CR">Costa Rica (+506)</option>
+                                <option value="HR">Croatia (+385)</option>
+                                <option value="CU">Cuba (+53)</option>
+                                <option value="CY">Cyprus (+357)</option>
+                                <option value="CZ">Czech (+420)</option>
+                                <option value="DK">Denmark (+45)</option>
+                                <option value="DO">Dominican (+1-809)</option>
+                                <option value="EC">Ecuador (+593)</option>
+                                <option value="EG">Egypt (+20)</option>
+                                <option value="SV">El Salvador (+503)</option>
+                                <option value="EE">Estonia (+372)</option>
+                                <option value="ET">Ethiopia (+251)</option>
+                                <option value="FI">Finland (+358)</option>
+                                <option value="GE">Georgia (+995)</option>
+                                <option value="GH">Ghana (+233)</option>
+                                <option value="GR">Greece (+30)</option>
+                                <option value="GT">Guatemala (+502)</option>
+                                <option value="HN">Honduras (+504)</option>
+                                <option value="HK">Hong Kong (+852)</option>
+                                <option value="HU">Hungary (+36)</option>
+                                <option value="IS">Iceland (+354)</option>
+                                <option value="IQ">Iraq (+964)</option>
+                                <option value="IE">Ireland (+353)</option>
+                                <option value="IL">Israel (+972)</option>
+                                <option value="JP">Japan (+81)</option>
+                                <option value="JO">Jordan (+962)</option>
+                                <option value="KZ">Kazakhstan (+7)</option>
+                                <option value="KE">Kenya (+254)</option>
+                                <option value="LV">Latvia (+371)</option>
+                                <option value="LB">Lebanon (+961)</option>
+                                <option value="LY">Libya (+218)</option>
+                                <option value="LT">Lithuania (+370)</option>
+                                <option value="LU">Luxembourg (+352)</option>
+                                <option value="MO">Macau (+853)</option>
+                                <option value="MG">Madagascar (+261)</option>
+                                <option value="MW">Malawi (+265)</option>
+                                <option value="MV">Maldives (+960)</option>
+                                <option value="MT">Malta (+356)</option>
+                                <option value="MX">Mexico (+52)</option>
+                                <option value="MD">Moldova (+373)</option>
+                                <option value="MN">Mongolia (+976)</option>
+                                <option value="MA">Morocco (+212)</option>
+                                <option value="MM">Myanmar (+95)</option>
+                                <option value="NP">Nepal (+977)</option>
+                                <option value="NL">Netherlands (+31)</option>
+                                <option value="NZ">New Zealand (+64)</option>
+                                <option value="NI">Nicaragua (+505)</option>
+                                <option value="NG">Nigeria (+234)</option>
+                                <option value="NO">Norway (+47)</option>
+                                <option value="PK">Pakistan (+92)</option>
+                                <option value="PA">Panama (+507)</option>
+                                <option value="PY">Paraguay (+595)</option>
+                                <option value="PE">Peru (+51)</option>
+                                <option value="PH">Philippines (+63)</option>
+                                <option value="PL">Poland (+48)</option>
+                                <option value="PT">Portugal (+351)</option>
+                                <option value="PR">Puerto Rico (+1-787)</option>
+                                <option value="RO">Romania (+40)</option>
+                                <option value="RU">Russia (+7)</option>
+                                <option value="RW">Rwanda (+250)</option>
+                                <option value="SN">Senegal (+221)</option>
+                                <option value="RS">Serbia (+381)</option>
+                                <option value="SG">Singapore (+65)</option>
+                                <option value="SK">Slovakia (+421)</option>
+                                <option value="SI">Slovenia (+386)</option>
+                                <option value="SO">Somalia (+252)</option>
+                                <option value="KR">South Korea (+82)</option>
+                                <option value="LK">Sri Lanka (+94)</option>
+                                <option value="SD">Sudan (+249)</option>
+                                <option value="SE">Sweden (+46)</option>
+                                <option value="CH">Switzerland (+41)</option>
+                                <option value="SY">Syria (+963)</option>
+                                <option value="TW">Taiwan (+886)</option>
+                                <option value="TZ">Tanzania (+255)</option>
+                                <option value="TH">Thailand (+66)</option>
+                                <option value="TN">Tunisia (+216)</option>
+                                <option value="UA">Ukraine (+380)</option>
+                                <option value="UY">Uruguay (+598)</option>
+                                <option value="UZ">Uzbekistan (+998)</option>
+                                <option value="VE">Venezuela (+58)</option>
+                                <option value="VN">Vietnam (+84)</option>
+                                <option value="YE">Yemen (+967)</option>
+                                <option value="ZM">Zambia (+260)</option>
+                                <option value="ZW">Zimbabwe (+263)</option>
+                            </select>
+                            <div class="form-error-msg" id="countryError">Please select your country.</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Country Code <span class="required">*</span></label>
+                            <select class="form-control" id="countryCodeSelect">
+                                <option value="">Select code</option>
+                                <option value="+92">+92 (Pakistan)</option>
+                                <option value="+91">+91 (India)</option>
+                                <option value="+1">+1 (US/CA)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+971">+971 (UAE)</option>
+                                <option value="+966">+966 (Saudi)</option>
+                                <option value="+974">+974 (Qatar)</option>
+                                <option value="+965">+965 (Kuwait)</option>
+                                <option value="+968">+968 (Oman)</option>
+                                <option value="+973">+973 (Bahrain)</option>
+                                <option value="+90">+90 (Turkey)</option>
+                                <option value="+60">+60 (Malaysia)</option>
+                                <option value="+62">+62 (Indonesia)</option>
+                                <option value="+61">+61 (Australia)</option>
+                                <option value="+49">+49 (Germany)</option>
+                                <option value="+33">+33 (France)</option>
+                                <option value="+39">+39 (Italy)</option>
+                                <option value="+34">+34 (Spain)</option>
+                                <option value="+27">+27 (S.Africa)</option>
+                            </select>
+                            <div class="form-error-msg" id="codeError">Please select your country code.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>WhatsApp Phone Number <span class="required">*</span></label>
+                            <input type="tel" class="form-control" id="phoneNumber" placeholder="e.g. 3123456789" />
+                            <div class="form-error-msg" id="phoneError">Please enter a valid phone number (digits only).</div>
+                            <div class="hint">Enter only digits, without country code.</div>
+                            <div id="phonePreview" class="phone-preview hidden">Full number: <span id="fullNumberDisplay"></span></div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="emailAddress" placeholder="you@example.com" />
+                            <div class="form-error-msg" id="emailError">Please enter a valid email address.</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>WhatsApp Display Name (optional)</label>
+                        <input type="text" class="form-control" id="displayName" placeholder="Your WhatsApp display name" />
+                    </div>
+
+                    <div class="form-nav">
+                        <span></span>
+                        <button type="button" class="btn btn-primary" id="step1Next"><i class="fas fa-arrow-right"></i> Next Step</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="form-step" data-step="2">
+                    <h3><i class="fas fa-circle-exclamation" style="color:var(--green-primary);margin-right:10px;"></i> Account Status</h3>
+                    <p class="step-desc">Select the current status of your WhatsApp account.</p>
+
+                    <div class="form-group">
+                        <label>Account Status <span class="required">*</span></label>
+                        <div class="status-cards" id="statusCards">
+                            <div class="status-card" data-value="permanent"><i class="fas fa-ban"></i> Permanently banned</div>
+                            <div class="status-card" data-value="temporary"><i class="fas fa-clock"></i> Temporarily restricted</div>
+                            <div class="status-card" data-value="login"><i class="fas fa-key"></i> Login problem</div>
+                            <div class="status-card" data-value="disabled"><i class="fas fa-user-slash"></i> Account disabled</div>
+                            <div class="status-card" data-value="reviewed"><i class="fas fa-rotate"></i> Review requested</div>
+                            <div class="status-card" data-value="other"><i class="fas fa-ellipsis"></i> Other issue</div>
+                        </div>
+                        <div class="form-error-msg" id="statusError">Please select your account status.</div>
+                    </div>
+
+                    <div class="form-group" id="durationGroup" style="display:none;">
+                        <label>Restriction Duration <span class="required">*</span></label>
+                        <div class="duration-options" id="durationOptions">
+                            <button type="button" class="dur-btn" data-value="24h">24 hours</button>
+                            <button type="button" class="dur-btn" data-value="48h">48 hours</button>
+                            <button type="button" class="dur-btn" data-value="72h">72 hours</button>
+                            <button type="button" class="dur-btn" data-value="7d">7 days</button>
+                            <button type="button" class="dur-btn" data-value="7dplus">More than 7 days</button>
+                            <button type="button" class="dur-btn" data-value="unknown">Unknown</button>
+                        </div>
+                        <div class="form-error-msg" id="durationError">Please select the restriction duration.</div>
+                    </div>
+
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-outline btn-sm" id="step2Prev"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-primary" id="step2Next">Next Step <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="form-step" data-step="3">
+                    <h3><i class="fas fa-pen" style="color:var(--green-primary);margin-right:10px;"></i> Issue Details</h3>
+                    <p class="step-desc">Describe what happened to your account in detail.</p>
+
+                    <div class="form-group">
+                        <label>Describe what happened to your account <span class="required">*</span></label>
+                        <textarea class="form-control" id="issueDescription" placeholder="Please provide a clear description of the issue, when it started, and any actions you took..."></textarea>
+                        <div class="form-error-msg" id="descriptionError">Please describe your account issue.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional context (optional)</label>
+                        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;" id="contextCheckboxes">
+                            <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;cursor:pointer;background:var(--gray-pale);padding:6px 14px;border-radius:50px;border:1px solid var(--gray-light);">
+                                <input type="checkbox" value="mistake" /> I believe it was a mistake
+                            </label>
+                            <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;cursor:pointer;background:var(--gray-pale);padding:6px 14px;border-radius:50px;border:1px solid var(--gray-light);">
+                                <input type="checkbox" value="device" /> Recently changed devices
+                            </label>
+                            <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;cursor:pointer;background:var(--gray-pale);padding:6px 14px;border-radius:50px;border:1px solid var(--gray-light);">
+                                <input type="checkbox" value="number" /> Recently changed number
+                            </label>
+                            <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;cursor:pointer;background:var(--gray-pale);padding:6px 14px;border-radius:50px;border:1px solid var(--gray-light);">
+                                <input type="checkbox" value="warning" /> Received a warning
+                            </label>
+                            <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;cursor:pointer;background:var(--gray-pale);padding:6px 14px;border-radius:50px;border:1px solid var(--gray-light);">
+                                <input type="checkbox" value="access" /> Cannot access account
+                            </label>
+                            <label style="display:flex;align-items:center;gap:6px;font-size:0.9rem;cursor:pointer;background:var(--gray-pale);padding:6px 14px;border-radius:50px;border:1px solid var(--gray-light);">
+                                <input type="checkbox" value="other" /> Other
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional information (optional)</label>
+                        <textarea class="form-control" id="additionalInfo" placeholder="Any other details that might help with the review..." style="min-height:80px;"></textarea>
+                    </div>
+
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-outline btn-sm" id="step3Prev"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-primary" id="step3Next">Next Step <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="form-step" data-step="4">
+                    <h3><i class="fas fa-file-invoice" style="color:var(--green-primary);margin-right:10px;"></i> Review Package</h3>
+                    <p class="step-desc">Review your service package and proceed to payment.</p>
+
+                    <div class="pricing-card-form">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                            <div>
+                                <div class="price-label">Account Review Service</div>
+                                <div class="price-big">PKR 699</div>
+                            </div>
+                            <span style="background:var(--green-primary);color:var(--white);padding:4px 16px;border-radius:50px;font-size:0.8rem;font-weight:600;">Standard</span>
+                        </div>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Account issue assessment</li>
+                            <li><i class="fas fa-check-circle"></i> Review request assistance</li>
+                            <li><i class="fas fa-check-circle"></i> Information checklist</li>
+                            <li><i class="fas fa-check-circle"></i> Submission guidance</li>
+                            <li><i class="fas fa-check-circle"></i> Status tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Follow-up instructions</li>
+                        </ul>
+                    </div>
+
+                    <div class="pricing-disclaimer">
+                        <i class="fas fa-triangle-exclamation" style="margin-right:8px;"></i>
+                        <strong>Payment does not guarantee account reinstatement.</strong> Final decisions are made by WhatsApp according to its policies.
+                    </div>
+
+                    <div class="form-nav">
+                        <button type="button" class="btn btn-outline btn-sm" id="step4Prev"><i class="fas fa-arrow-left"></i> Back</button>
+                        <button type="button" class="btn btn-primary" id="submitFormBtn"><i class="fas fa-credit-card"></i> Continue to Payment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PAYMENT SECTION ===== -->
+    <section class="payment-section" id="paymentSection">
+        <div class="container">
+            <div class="payment-card reveal">
+                <div style="text-align:center;margin-bottom:20px;">
+                    <span class="tag"><i class="fas fa-credit-card"></i> Payment</span>
+                    <h2 style="font-size:1.8rem;font-weight:700;margin:4px 0 0;">Complete Your Payment</h2>
+                </div>
+
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--gray-pale);padding:16px 20px;border-radius:var(--radius-sm);margin-bottom:20px;">
+                    <div><span style="color:var(--gray-mid);">Amount:</span> <span class="price-display">PKR 699</span></div>
+                    <div><span style="color:var(--gray-mid);">Order ID:</span> <span class="order-id" id="orderIdDisplay">WA-2026-001</span></div>
+                </div>
+
+                <div style="margin:16px 0 8px;">
+                    <p style="font-weight:600;font-size:0.95rem;">Select Payment Method</p>
+                    <div class="payment-options">
+                        <div class="payment-option"><i class="fas fa-mobile-screen-button"></i> Easypaisa <span class="badge">Popular</span></div>
+                        <div class="payment-option"><i class="fas fa-mobile-screen-button"></i> JazzCash</div>
+                        <div class="payment-option"><i class="fas fa-university"></i> Bank Transfer</div>
+                        <div class="payment-option"><i class="fas fa-credit-card"></i> Card Payment</div>
+                    </div>
+                    <p style="font-size:0.8rem;color:var(--gray-mid);text-align:center;margin-top:4px;">Payment gateway integration placeholder — production requires backend verification.</p>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="simulatePaymentBtn" style="margin-top:12px;">
+                    <i class="fas fa-check"></i> Confirm Payment (Simulate)
+                </button>
+
+                <div class="payment-status" id="paymentStatus">
+                    <i class="fas fa-hourglass-half"></i> <span class="pending">Payment Verification Pending</span>
+                    <div style="font-size:0.8rem;color:var(--gray-mid);margin-top:6px;">For real production, verification happens via a legitimate payment gateway.</div>
+                </div>
+
+                <div style="margin-top:16px;text-align:center;font-size:0.8rem;color:var(--gray-mid);">
+                    <i class="fas fa-lock"></i> Secure transaction. No sensitive data stored.
+                </div>
+
+                <button class="btn btn-outline btn-sm" id="backToFormBtn" style="margin-top:16px;width:100%;">
+                    <i class="fas fa-arrow-left"></i> Back to Form
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PERMANENT RESTRICTION ===== -->
+    <section class="service-section alt" id="permanent">
+        <div class="container">
+            <div class="service-grid reveal">
+                <div class="text-content">
+                    <span class="tag"><i class="fas fa-ban"></i> Permanent Restriction</span>
+                    <h3>Permanently Banned or Restricted?</h3>
+                    <p>If your WhatsApp account has been permanently restricted, you may submit a review request. The final decision remains with WhatsApp.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Who can request a review — any user with a permanently restricted account.</li>
+                        <li><i class="fas fa-check-circle"></i> Information required — account details, issue description, and supporting context.</li>
+                        <li><i class="fas fa-check-circle"></i> After submission — we prepare and submit your review request on your behalf.</li>
+                        <li><i class="fas fa-check-circle"></i> Common reasons — spam, policy violations, suspicious activity, or misuse.</li>
+                        <li><i class="fas fa-check-circle"></i> Responsible use — avoid bulk messaging, automated tools, or policy violations.</li>
+                    </ul>
+                </div>
+                <div style="background:var(--white);border-radius:var(--radius);padding:28px;border:1px solid var(--gray-light);box-shadow:var(--shadow-sm);">
+                    <h4 style="font-weight:700;margin-bottom:12px;">Common Restriction Reasons</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="padding:8px 0;border-bottom:1px solid var(--gray-light);display:flex;gap:10px;"><i class="fas fa-circle" style="color:var(--green-primary);font-size:0.5rem;margin-top:6px;"></i> Sending bulk or unsolicited messages</li>
+                        <li style="padding:8px 0;border-bottom:1px solid var(--gray-light);display:flex;gap:10px;"><i class="fas fa-circle" style="color:var(--green-primary);font-size:0.5rem;margin-top:6px;"></i> Using unauthorized third-party apps</li>
+                        <li style="padding:8px 0;border-bottom:1px solid var(--gray-light);display:flex;gap:10px;"><i class="fas fa-circle" style="color:var(--green-primary);font-size:0.5rem;margin-top:6px;"></i> Violating WhatsApp's Terms of Service</li>
+                        <li style="padding:8px 0;border-bottom:1px solid var(--gray-light);display:flex;gap:10px;"><i class="fas fa-circle" style="color:var(--green-primary);font-size:0.5rem;margin-top:6px;"></i> Spam or phishing activity</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;"><i class="fas fa-circle" style="color:var(--green-primary);font-size:0.5rem;margin-top:6px;"></i> Multiple policy violations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEMPORARY RESTRICTION ===== -->
+    <section class="service-section" id="temporary">
+        <div class="container">
+            <div class="service-grid reveal">
+                <div style="order:2;">
+                    <span class="tag"><i class="fas fa-clock"></i> Temporary Restriction</span>
+                    <h3>Temporarily Restricted?</h3>
+                    <p>Temporary restrictions are usually time-bound. Follow WhatsApp's instructions and avoid repeated activity that may trigger further restrictions.</p>
+                    <div class="duration-cards">
+                        <div class="duration-card">24h <span class="dur-label">hours</span></div>
+                        <div class="duration-card">48h <span class="dur-label">hours</span></div>
+                        <div class="duration-card">72h <span class="dur-label">hours</span></div>
+                        <div class="duration-card">7d <span class="dur-label">days</span></div>
+                        <div class="duration-card">7d+ <span class="dur-label">more</span></div>
+                        <div class="duration-card">? <span class="dur-label">unknown</span></div>
+                    </div>
+                    <p style="margin-top:16px;color:var(--gray-mid);font-size:0.95rem;">During a temporary restriction, avoid logging in repeatedly or using unofficial clients. Wait for the restriction period to end before attempting to use your account again.</p>
+                </div>
+                <div style="order:1;background:var(--green-pale);border-radius:var(--radius);padding:28px;border:1px solid var(--green-light);">
+                    <h4 style="font-weight:700;margin-bottom:12px;">What to do during a temporary ban</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="padding:8px 0;display:flex;gap:10px;"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Wait for the restriction period to expire</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Do not create new accounts while restricted</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Avoid using third-party WhatsApp mods</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Follow WhatsApp's official guidance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS (Timeline) ===== -->
+    <section class="service-section alt" id="how-it-works">
+        <div class="container text-center reveal">
+            <span class="tag"><i class="fas fa-diagram-project"></i> Process</span>
+            <h2 class="section-title">Account Review Process</h2>
+            <p class="section-subtitle mx-auto">A transparent, step-by-step approach to handling your account review request.</p>
+            <div class="timeline" style="max-width:900px;margin:30px auto 0;">
+                <div class="timeline-item active"><div class="tl-num">01</div><div class="tl-label">Submit Information</div></div>
+                <div class="timeline-item"><div class="tl-num">02</div><div class="tl-label">Verify Request</div></div>
+                <div class="timeline-item"><div class="tl-num">03</div><div class="tl-label">Prepare Review</div></div>
+                <div class="timeline-item"><div class="tl-num">04</div><div class="tl-label">Submit / Guide User</div></div>
+                <div class="timeline-item"><div class="tl-num">05</div><div class="tl-label">Wait for Response</div></div>
+                <div class="timeline-item"><div class="tl-num">06</div><div class="tl-label">Update Status</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing-section" id="pricing">
+        <div class="container text-center reveal">
+            <span class="tag"><i class="fas fa-tag"></i> Pricing</span>
+            <h2 class="section-title">Simple, Transparent Pricing</h2>
+            <p class="section-subtitle mx-auto">Choose the service that fits your needs. No hidden fees.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Basic Assistance</div>
+                    <div class="plan-price">PKR 399 <span>/ request</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Basic issue assessment</li>
+                        <li><i class="fas fa-check"></i> Review request assistance</li>
+                        <li><i class="fas fa-check"></i> Email support</li>
+                        <li><i class="fas fa-times" style="color:#e74c3c;"></i> Status tracking</li>
+                    </ul>
+                    <a href="#form-section" class="btn btn-outline btn-sm btn-block">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="badge-featured">Most Popular</span>
+                    <div class="plan-name">Account Review Assistance</div>
+                    <div class="plan-price">PKR 699 <span>/ request</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Account issue assessment</li>
+                        <li><i class="fas fa-check"></i> Review request assistance</li>
+                        <li><i class="fas fa-check"></i> Information checklist</li>
+                        <li><i class="fas fa-check"></i> Submission guidance</li>
+                        <li><i class="fas fa-check"></i> Status tracking</li>
+                    </ul>
+                    <a href="#form-section" class="btn btn-primary btn-sm btn-block">Choose Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Priority Support</div>
+                    <div class="plan-price">PKR 1,199 <span>/ request</span></div>
+                    <ul>
+                        <li><i class="fas fa-check"></i> All standard features</li>
+                        <li><i class="fas fa-check"></i> Priority processing</li>
+                        <li><i class="fas fa-check"></i> Direct follow-up</li>
+                        <li><i class="fas fa-check"></i> Detailed case report</li>
+                    </ul>
+                    <a href="#form-section" class="btn btn-outline btn-sm btn-block">Get Started</a>
+                </div>
+            </div>
+            <div class="pricing-disclaimer-global">
+                <i class="fas fa-scale-balanced"></i> No reinstatement guarantee. All decisions are made by WhatsApp.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq-section" id="faq">
+        <div class="container reveal">
+            <div class="text-center">
+                <span class="tag"><i class="fas fa-question-circle"></i> FAQ</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle mx-auto">Find answers to common questions about our service and WhatsApp account restrictions.</p>
+            </div>
+            <div class="faq-list" id="faqList">
+                <!-- 15+ FAQ items generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECURITY ===== -->
+    <section class="security-section" id="security">
+        <div class="container reveal">
+            <div class="security-grid">
+                <div>
+                    <span class="tag"><i class="fas fa-shield-halved"></i> Security</span>
+                    <h3 style="font-size:1.8rem;font-weight:700;margin-bottom:10px;">Your information matters</h3>
+                    <p style="color:var(--gray-mid);margin-bottom:16px;">We follow strict security practices to protect your data. We never ask for sensitive authentication information.</p>
+                    <ul>
+                        <li><i class="fas fa-lock"></i> HTTPS encrypted connection</li>
+                        <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> Never ask for your WhatsApp password</li>
+                        <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> Never ask for verification codes</li>
+                        <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> Never ask for 2FA PIN</li>
+                        <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> Never ask for session cookies</li>
+                        <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> Never ask for QR login codes</li>
+                        <li><i class="fas fa-times-circle" style="color:#e74c3c;"></i> Never request account access</li>
+                    </ul>
+                    <div class="security-warning">
+                        <i class="fas fa-exclamation-triangle"></i> We will never ask for your WhatsApp verification code or password.
+                    </div>
+                </div>
+                <div style="background:var(--green-pale);border-radius:var(--radius);padding:30px;border:1px solid var(--green-light);">
+                    <h4 style="font-weight:700;margin-bottom:12px;">Security Best Practices</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li style="padding:8px 0;display:flex;gap:10px;border-bottom:1px solid rgba(0,0,0,0.05);"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Always enable two-factor authentication on your WhatsApp account.</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;border-bottom:1px solid rgba(0,0,0,0.05);"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Never share your verification code with anyone.</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;border-bottom:1px solid rgba(0,0,0,0.05);"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Use official WhatsApp app from trusted sources.</li>
+                        <li style="padding:8px 0;display:flex;gap:10px;"><i class="fas fa-check-circle" style="color:var(--green-primary);"></i> Be cautious of phishing attempts and suspicious links.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ORDER TRACKING ===== -->
+    <section class="track-section" id="track">
+        <div class="container reveal">
+            <div class="text-center">
+                <span class="tag"><i class="fas fa-search"></i> Track</span>
+                <h2 class="section-title">Track Your Request</h2>
+                <p class="section-subtitle mx-auto">Enter your Order ID and phone number to check the status of your review request.</p>
+            </div>
+            <div class="track-card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Order ID <span class="required">*</span></label>
+                        <input type="text" class="form-control" id="trackOrderId" placeholder="e.g. WA-2026-001" />
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" class="form-control" id="trackPhone" placeholder="e.g. 3123456789" />
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="trackBtn"><i class="fas fa-search"></i> Track Request</button>
+
+                <div class="track-status-display" id="trackResult">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <span style="font-weight:600;">Order: <span id="trackOrderResult">WA-2026-001</span></span>
+                        <span class="status-badge pending" id="trackStatusBadge">Pending</span>
+                    </div>
+                    <div style="font-size:0.9rem;color:var(--gray-mid);">
+                        <p>Status: <span id="trackStatusText">Payment Pending</span></p>
+                        <p style="margin-top:4px;font-size:0.8rem;">Last updated: <span id="trackUpdated">Just now</span></p>
+                    </div>
+                    <div style="margin-top:12px;font-size:0.8rem;color:var(--gray-mid);background:var(--gray-pale);padding:10px 14px;border-radius:var(--radius-xs);">
+                        <i class="fas fa-info-circle"></i> Status updates are processed by our support team after verification.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section" id="contact">
+        <div class="container reveal">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="tag"><i class="fas fa-envelope"></i> Contact</span>
+                    <h3>Get in Touch</h3>
+                    <p>Have questions about your account or our service? Reach out to our support team.</p>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i> <span>support@wa-account-support.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i> <span>Support hours: 24/7 (response within 24h)</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i> <span>+92 300 1234567 (placeholder)</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-id-card"></i> <span>Request ID: Provided after submission</span>
+                    </div>
+                    <p style="font-size:0.85rem;color:var(--gray-mid);margin-top:16px;padding:12px 16px;background:var(--white);border-radius:var(--radius-sm);border:1px solid var(--gray-light);">
+                        <i class="fas fa-info-circle" style="color:var(--green-primary);"></i> This is an independent support service. We are not WhatsApp or Meta.
+                    </p>
+                </div>
+                <div>
+                    <div style="background:var(--white);border-radius:var(--radius);padding:30px 32px;border:1px solid var(--gray-light);box-shadow:var(--shadow-sm);">
+                        <h4 style="font-weight:700;margin-bottom:16px;">Send us a message</h4>
+                        <div class="form-group">
+                            <label>Your Email <span class="required">*</span></label>
+                            <input type="email" class="form-control" id="contactEmail" placeholder="you@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label>Subject <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="contactSubject" placeholder="Brief subject" />
+                        </div>
+                        <div class="form-group">
+                            <label>Message <span class="required">*</span></label>
+                            <textarea class="form-control" id="contactMessage" placeholder="Your message..." style="min-height:100px;"></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="contactSubmitBtn"><i class="fas fa-paper-plane"></i> Send Message</button>
+                        <p style="font-size:0.75rem;color:var(--gray-mid);text-align:center;margin-top:10px;">We aim to respond within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="logo"><i class="fab fa-whatsapp"></i> WA <span>Account Support</span></a>
+                    <p>Independent account-support assistance. Not affiliated with WhatsApp or Meta. Account reviews and reinstatement are subject to WhatsApp's policies and decisions.</p>
+                </div>
+                <div>
+                    <h4>Service</h4>
+                    <ul>
+                        <li><a href="#form-section">Account Review</a></li>
+                        <li><a href="#permanent">Permanent Restriction</a></li>
+                        <li><a href="#temporary">Temporary Restriction</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#track">Track Request</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#" id="termsLink">Terms of Service</a></li>
+                        <li><a href="#" id="privacyLink">Privacy Policy</a></li>
+                        <li><a href="#" id="refundLink">Refund Policy</a></li>
+                        <li><a href="#" id="disclaimerLink">Disclaimer</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 WA Account Support. All rights reserved.</span>
+                <span>Independent service — not affiliated with WhatsApp or Meta.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING SUPPORT ===== -->
+    <div class="floating-support">
+        <button class="support-btn" id="floatingSupportBtn" aria-label="Contact support">
+            <i class="fas fa-message"></i>
+        </button>
+    </div>
+
+    <!-- ===== MODAL FOR LEGAL PAGES ===== -->
+    <div id="legalModal" style="display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px;">
+        <div style="background:var(--white);border-radius:var(--radius);max-width:700px;width:100%;max-height:80vh;overflow-y:auto;padding:40px 44px;position:relative;box-shadow:var(--shadow-lg);">
+            <button id="legalModalClose" style="position:absolute;top:16px;right:20px;font-size:1.6rem;color:var(--gray-mid);background:none;border:none;cursor:pointer;">&times;</button>
+            <div id="legalModalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA
+        // ============================================================
+        const FAQ_DATA = [{
+            q: 'Why was my WhatsApp account restricted?',
+            a: 'Accounts can be restricted for various reasons including spam activity, policy violations, using unauthorized third-party apps, or suspicious behavior. WhatsApp enforces its Terms of Service to maintain platform security.'
+        }, {
+            q: 'Can a permanently restricted account be reviewed?',
+            a: 'Yes, you may submit a review request for a permanently restricted account. However, the final decision is made by WhatsApp and reinstatement is not guaranteed.'
+        }, {
+            q: 'How long does a review take?',
+            a: 'Review timelines vary. WhatsApp typically responds within a few days to several weeks depending on the complexity of the case and their current volume.'
+        }, {
+            q: 'Is reinstatement guaranteed?',
+            a: 'No. Reinstatement is not guaranteed. Our service assists with preparing and submitting your review request, but WhatsApp makes the final decision.'
+        }, {
+            q: 'What information is required?',
+            a: 'We require your country, phone number, email address, account status, and a detailed description of the issue. Additional context helps with the review.'
+        }, {
+            q: 'Can I submit another review?',
+            a: 'If your first review is denied, you may submit another request if you have new information or evidence to support your case.'
+        }, {
+            q: 'What happens after submitting my request?',
+            a: 'After submission, our team prepares your case, submits it to WhatsApp\'s review system, and provides you with status updates along the way.'
+        }, {
+            q: 'What is a temporary restriction?',
+            a: 'A temporary restriction is a time-limited ban usually lasting from 24 hours to 7 days or more. It is often triggered by suspicious activity or policy violations.'
+        }, {
+            q: 'What does permanent restriction mean?',
+            a: 'A permanent restriction means your account has been permanently banned from WhatsApp. You may still request a review, but reinstatement is at WhatsApp\'s discretion.'
+        }, {
+            q: 'Can I use the service from Pakistan?',
+            a: 'Yes, our service is available to users in Pakistan and internationally. We support all countries with WhatsApp access.'
+        }, {
+            q: 'Are international numbers supported?',
+            a: 'Yes, we support all international phone numbers with proper country codes. Our country list includes most major countries.'
+        }, {
+            q: 'How does the PKR 699 service work?',
+            a: 'The PKR 699 service includes account issue assessment, review request assistance, information checklist, submission guidance, and status tracking.'
+        }, {
+            q: 'Can I track my request?',
+            a: 'Yes, you can track your request using your Order ID and phone number on our Track Request page. Statuses are updated as your case progresses.'
+        }, {
+            q: 'What if my account is not restored?',
+            a: 'If your account is not restored, we will provide guidance on next steps. We cannot guarantee reinstatement, but we help you present your case effectively.'
+        }, {
+            q: 'Is this website officially affiliated with WhatsApp?',
+            a: 'No. This is an independent support service and is not affiliated with WhatsApp or Meta. We provide account review assistance, not official WhatsApp support.'
+        }];
+
+        const STATUSES = [
+            'Payment Pending',
+            'Payment Verified',
+            'Information Received',
+            'Review Preparation',
+            'Submitted for Review',
+            'Awaiting Response',
+            'Completed',
+            'Additional Information Required'
+        ];
+
+        const STATUS_CLASSES = {
+            'Payment Pending': 'pending',
+            'Payment Verified': 'verified',
+            'Information Received': 'info',
+            'Review Preparation': 'preparation',
+            'Submitted for Review': 'submitted',
+            'Awaiting Response': 'waiting',
+            'Completed': 'completed',
+            'Additional Information Required': 'required'
+        };
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let currentStep = 1;
+        const formData = {
+            country: '',
+            countryCode: '',
+            phone: '',
+            email: '',
+            displayName: '',
+            status: '',
+            duration: '',
+            description: '',
+            context: [],
+            additionalInfo: '',
+            orderId: ''
+        };
+
+        let paymentVerified = false;
+        let trackOrders = {};
+
+        // ============================================================
+        //  DOM REFS
+        // ============================================================
+        const $ = (s, ctx = document) => ctx.querySelector(s);
+        const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+
+        const steps = $$('.form-step');
+        const stepNums = $$('.form-progress .step-num');
+        const statusCards = $$('.status-card');
+        const durBtns = $$('.dur-btn');
+
+        // ============================================================
+        //  TOAST
+        // ============================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(40px)';
+                setTimeout(() => toast.remove(), 400);
+            }, 4500);
+        }
+
+        // ============================================================
+        //  STEP NAVIGATION
+        // ============================================================
+        function goToStep(step) {
+            currentStep = step;
+            steps.forEach((el, i) => {
+                el.classList.toggle('active', i + 1 === step);
+            });
+            stepNums.forEach((el, i) => {
+                el.classList.remove('active', 'done');
+                if (i + 1 === step) el.classList.add('active');
+                else if (i + 1 < step) el.classList.add('done');
+            });
+            window.scrollTo({ top: document.getElementById('form-section').offsetTop - 80, behavior: 'smooth' });
+        }
+
+        function validateStep(step) {
+            let valid = true;
+            if (step === 1) {
+                const country = $('#countrySelect').value;
+                const code = $('#countryCodeSelect').value;
+                const phone = $('#phoneNumber').value.trim();
+                const email = $('#emailAddress').value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!country) { $('#countryError').classList.add('show');
+                    valid = false; } else { $('#countryError').classList.remove('show'); }
+                if (!code) { $('#codeError').classList.add('show');
+                    valid = false; } else { $('#codeError').classList.remove('show'); }
+                if (!phone || !/^\d{6,15}$/.test(phone)) { $('#phoneError').classList.add('show');
+                    valid = false; } else { $('#phoneError').classList.remove('show'); }
+                if (!email || !emailRegex.test(email)) { $('#emailError').classList.add('show');
+                    valid = false; } else { $('#emailError').classList.remove('show'); }
+
+                if (valid) {
+                    formData.country = country;
+                    formData.countryCode = code;
+                    formData.phone = phone;
+                    formData.email = email;
+                    formData.displayName = $('#displayName').value.trim();
+                }
+            }
+            if (step === 2) {
+                const selected = document.querySelector('.status-card.selected');
+                if (!selected) { $('#statusError').classList.add('show');
+                    valid = false; } else { $('#statusError').classList.remove('show');
+                    formData.status = selected.dataset.value; }
+
+                const durGroup = document.getElementById('durationGroup');
+                if (durGroup.style.display !== 'none') {
+                    const durSel = document.querySelector('.dur-btn.selected');
+                    if (!durSel) { $('#durationError').classList.add('show');
+                        valid = false; } else { $('#durationError').classList.remove('show');
+                        formData.duration = durSel.dataset.value; }
+                } else {
+                    formData.duration = '';
+                }
+            }
+            if (step === 3) {
+                const desc = $('#issueDescription').value.trim();
+                if (!desc || desc.length < 10) { $('#descriptionError').classList.add('show');
+                    valid = false; } else { $('#descriptionError').classList.remove('show');
+                    formData.description = desc; }
+                formData.context = $$('#contextCheckboxes input:checked').map(el => el.value);
+                formData.additionalInfo = $('#additionalInfo').value.trim();
+            }
+            if (step === 4) {
+                // validate that we have all required data
+                if (!formData.country || !formData.phone || !formData.email || !formData.status || !formData.description) {
+                    showToast('Please complete all required steps first.', 'error');
+                    valid = false;
+                }
+            }
+            return valid;
+        }
+
+        // ============================================================
+        //  STEP 1 — Phone preview
+        // ============================================================
+        function updatePhonePreview() {
+            const code = $('#countryCodeSelect').value;
+            const phone = $('#phoneNumber').value.trim();
+            const preview = document.getElementById('phonePreview');
+            const display = document.getElementById('fullNumberDisplay');
+            if (code && phone) {
+                preview.classList.remove('hidden');
+                display.textContent = `${code} ${phone}`;
+            } else {
+                preview.classList.add('hidden');
+            }
+        }
+        $('#countryCodeSelect').addEventListener('change', updatePhonePreview);
+        $('#phoneNumber').addEventListener('input', updatePhonePreview);
+
+        // Sync country & code
+        $('#countrySelect').addEventListener('change', function() {
+            const opt = this.options[this.selectedIndex];
+            const text = opt.textContent;
+            const match = text.match(/\(([^)]+)\)/);
+            if (match) {
+                const code = match[1];
+                const codeOpt = $('#countryCodeSelect').querySelector(`option[value="${code}"]`);
+                if (codeOpt) { $('#countryCodeSelect').value = code;
+                    updatePhonePreview(); }
+            }
+        });
+
+        // ============================================================
+        //  STEP 2 — Status cards
+        // ============================================================
+        statusCards.forEach(card => {
+            card.addEventListener('click', function() {
+                statusCards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                const durGroup = document.getElementById('durationGroup');
+                if (this.dataset.value === 'temporary') {
+                    durGroup.style.display = 'block';
+                } else {
+                    durGroup.style.display = 'none';
+                    document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('selected'));
+                }
+                $('#statusError').classList.remove('show');
+                $('#durationError').classList.remove('show');
+            });
+        });
+
+        durBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                durBtns.forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                $('#durationError').classList.remove('show');
+            });
+        });
+
+        // ============================================================
+        //  STEP NAVIGATION EVENTS
+        // ============================================================
+        $('#step1Next').addEventListener('click', () => { if (validateStep(1)) goToStep(2); });
+        $('#step2Prev').addEventListener('click', () => goToStep(1));
+        $('#step2Next').addEventListener('click', () => { if (validateStep(2)) goToStep(3); });
+        $('#step3Prev').addEventListener('click', () => goToStep(2));
+        $('#step3Next').addEventListener('click', () => { if (validateStep(3)) goToStep(4); });
+        $('#step4Prev').addEventListener('click', () => goToStep(3));
+
+        // ============================================================
+        //  SUBMIT FORM → Show Payment
+        // ============================================================
+        $('#submitFormBtn').addEventListener('click', function() {
+            if (!validateStep(4)) return;
+
+            // Generate order ID
+            const id = `WA-${new Date().getFullYear()}-${String(Math.floor(100 + Math.random() * 900))}`;
+            formData.orderId = id;
+            document.getElementById('orderIdDisplay').textContent = id;
+
+            // Store order
+            trackOrders[id] = {
+                phone: formData.phone,
+                status: 'Payment Pending',
+                updated: new Date().toLocaleString(),
+                data: { ...formData }
+            };
+
+            // Show payment section
+            document.getElementById('paymentSection').classList.add('active');
+            document.getElementById('paymentSection').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Order created: ${id}`, 'success');
+        });
+
+        // ============================================================
+        //  PAYMENT SIMULATION
+        // ============================================================
+        $('#simulatePaymentBtn').addEventListener('click', function() {
+            const orderId = document.getElementById('orderIdDisplay').textContent;
+            const statusEl = document.getElementById('paymentStatus');
+
+            if (paymentVerified) {
+                showToast('Payment already verified.', 'error');
+                return;
+            }
+
+            // Simulate verification
+            this.disabled = true;
+            this.innerHTML = '<span class="spinner"></span> Verifying...';
+
+            setTimeout(() => {
+                paymentVerified = true;
+                statusEl.innerHTML =
+                    `<i class="fas fa-check-circle" style="color:var(--green-primary);"></i> <span class="verified">Payment Verified</span>
+                    <div style="font-size:0.8rem;color:var(--gray-mid);margin-top:6px;">Your payment has been confirmed. Our team will begin processing your request.</div>`;
+
+                // Update order status
+                if (trackOrders[orderId]) {
+                    trackOrders[orderId].status = 'Payment Verified';
+                    trackOrders[orderId].updated = new Date().toLocaleString();
+                }
+
+                this.disabled = false;
+                this.innerHTML = '<i class="fas fa-check"></i> Payment Verified';
+                this.style.background = 'var(--green-dark)';
+                showToast('Payment verified successfully!', 'success');
+
+                // Auto redirect to tracking after a moment
+                setTimeout(() => {
+                    document.getElementById('track').scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById('trackOrderId').value = orderId;
+                    document.getElementById('trackPhone').value = formData.phone;
+                    performTrack();
+                }, 1200);
+            }, 2000);
+        });
+
+        $('#backToFormBtn').addEventListener('click', function() {
+            document.getElementById('paymentSection').classList.remove('active');
+            document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================================
+        //  TRACK REQUEST
+        // ============================================================
+        function performTrack() {
+            const orderId = document.getElementById('trackOrderId').value.trim();
+            const phone = document.getElementById('trackPhone').value.trim();
+            const result = document.getElementById('trackResult');
+
+            if (!orderId || !phone) {
+                showToast('Please enter both Order ID and Phone number.', 'error');
+                return;
+            }
+
+            const order = trackOrders[orderId];
+            if (!order) {
+                result.classList.add('show');
+                document.getElementById('trackOrderResult').textContent = orderId;
+                document.getElementById('trackStatusBadge').textContent = 'Not Found';
+                document.getElementById('trackStatusBadge').className = 'status-badge pending';
+                document.getElementById('trackStatusText').textContent = 'No order found with this ID.';
+                document.getElementById('trackUpdated').textContent = '—';
+                showToast('Order not found. Please check your details.', 'error');
+                return;
+            }
+
+            // Check phone match
+            if (order.phone !== phone) {
+                result.classList.add('show');
+                document.getElementById('trackOrderResult').textContent = orderId;
+                document.getElementById('trackStatusBadge').textContent = 'Mismatch';
+                document.getElementById('trackStatusBadge').className = 'status-badge required';
+                document.getElementById('trackStatusText').textContent = 'Phone number does not match this order.';
+                document.getElementById('trackUpdated').textContent = '—';
+                showToast('Phone number mismatch.', 'error');
+                return;
+            }
+
+            const status = order.status;
+            const cls = STATUS_CLASSES[status] || 'pending';
+            result.classList.add('show');
+            document.getElementById('trackOrderResult').textContent = orderId;
+            document.getElementById('trackStatusBadge').textContent = status;
+            document.getElementById('trackStatusBadge').className = `status-badge ${cls}`;
+            document.getElementById('trackStatusText').textContent = status;
+            document.getElementById('trackUpdated').textContent = order.updated || new Date().toLocaleString();
+
+            showToast(`Status: ${status}`, 'success');
+        }
+
+        $('#trackBtn').addEventListener('click', performTrack);
+        document.getElementById('trackOrderId').addEventListener('keydown', e => { if (e.key === 'Enter') performTrack(); });
+        document.getElementById('trackPhone').addEventListener('keydown', e => { if (e.key === 'Enter') performTrack(); });
+
+        // ============================================================
+        //  FAQ ACCORDION
+        // ============================================================
+        function buildFAQ() {
+            const container = document.getElementById('faqList');
+            container.innerHTML = '';
+            FAQ_DATA.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'faq-item';
+                div.innerHTML = `
+                    <button class="faq-question" data-index="${index}">
+                        ${item.q}
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">${item.a}</div>
+                `;
+                container.appendChild(div);
+                const btn = div.querySelector('.faq-question');
+                btn.addEventListener('click', function() {
+                    const parent = this.closest('.faq-item');
+                    const wasOpen = parent.classList.contains('open');
+                    document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+                    if (!wasOpen) parent.classList.add('open');
+                });
+            });
+            // Open first by default
+            const first = container.querySelector('.faq-item');
+            if (first) first.classList.add('open');
+        }
+        buildFAQ();
+
+        // ============================================================
+        //  CONTACT FORM
+        // ============================================================
+        document.getElementById('contactSubmitBtn').addEventListener('click', function() {
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            if (!email || !subject || !message) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            showToast('Your message has been sent! We\'ll respond within 24 hours.', 'success');
+            document.getElementById('contactEmail').value = '';
+            document.getElementById('contactSubject').value = '';
+            document.getElementById('contactMessage').value = '';
+        });
+
+        // ============================================================
+        //  FLOATING SUPPORT
+        // ============================================================
+        document.getElementById('floatingSupportBtn').addEventListener('click', function() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ============================================================
+        //  MOBILE NAV
+        // ============================================================
+        const hamburger = document.getElementById('hamburger');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileOverlay = document.getElementById('mobileOverlay');
+        const mobileClose = document.getElementById('mobileClose');
+
+        function toggleMobile(open) {
+            mobileNav.classList.toggle('open', open);
+            mobileOverlay.classList.toggle('open', open);
+            hamburger.classList.toggle('active', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        hamburger.addEventListener('click', () => toggleMobile(!mobileNav.classList.contains('open')));
+        mobileClose.addEventListener('click', () => toggleMobile(false));
+        mobileOverlay.addEventListener('click', () => toggleMobile(false));
+
+        // Close mobile nav on link click
+        mobileNav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => toggleMobile(false));
+        });
+
+        // ============================================================
+        //  LEGAL MODALS
+        // ============================================================
+        const legalModal = document.getElementById('legalModal');
+        const legalContent = document.getElementById('legalModalContent');
+
+        function openLegal(title, contentHTML) {
+            legalContent.innerHTML = `
+                <h2 style="font-size:1.6rem;font-weight:700;margin-bottom:12px;">${title}</h2>
+                <div style="color:var(--gray-mid);line-height:1.8;font-size:0.95rem;">${contentHTML}</div>
+            `;
+            legalModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        document.getElementById('legalModalClose').addEventListener('click', () => {
+            legalModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        legalModal.addEventListener('click', (e) => {
+            if (e.target === legalModal) {
+                legalModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+
+        const legalPages = {
+            terms: {
+                title: 'Terms of Service',
+                content: `
+                    <p><strong>Last updated:</strong> January 2026</p>
+                    <p>Welcome to WA Account Support. By using our service, you agree to the following terms:</p>
+                    <ul style="list-style:disc;padding-left:24px;margin:12px 0;">
+                        <li>This is an independent support service, not affiliated with WhatsApp or Meta.</li>
+                        <li>We provide account review assistance only. We do not guarantee account reinstatement.</li>
+                        <li>All final decisions regarding account status are made by WhatsApp.</li>
+                        <li>You must provide accurate information. False information may result in service termination.</li>
+                        <li>We do not store your WhatsApp password, verification codes, or 2FA credentials.</li>
+                        <li>Fees paid are for service assistance, not for reinstatement guarantees.</li>
+                        <li>We reserve the right to refuse service to anyone for any reason.</li>
+                    </ul>
+                    <p>By using our service, you acknowledge that you have read and agree to these terms.</p>
+                `
+            },
+            privacy: {
+                title: 'Privacy Policy',
+                content: `
+                    <p><strong>Last updated:</strong> January 2026</p>
+                    <p>WA Account Support respects your privacy. This policy explains how we handle your information:</p>
+                    <ul style="list-style:disc;padding-left:24px;margin:12px 0;">
+                        <li>We collect only the information you provide: phone number, email, and account issue details.</li>
+                        <li>Your information is used solely for account review assistance and status updates.</li>
+                        <li>We do not share your data with third parties except as required for the review process.</li>
+                        <li>We do not store your WhatsApp password, verification codes, or 2FA PIN.</li>
+                        <li>All data is transmitted over HTTPS and stored securely.</li>
+                        <li>You may request deletion of your data at any time by contacting us.</li>
+                    </ul>
+                    <p>We are committed to protecting your information and being transparent about our practices.</p>
+                `
+            },
+            refund: {
+                title: 'Refund Policy',
+                content: `
+                    <p><strong>Last updated:</strong> January 2026</p>
+                    <p>Our refund policy is designed to be fair and transparent:</p>
+                    <ul style="list-style:disc;padding-left:24px;margin:12px 0;">
+                        <li>Refunds are considered on a case-by-case basis.</li>
+                        <li>If your account is reinstated, no refund is issued as the service was successfully provided.</li>
+                        <li>If the review request is denied by WhatsApp, refunds may be issued at our discretion.</li>
+                        <li>Refund requests must be made within 14 days of service purchase.</li>
+                        <li>We reserve the right to deny refunds for incomplete or inaccurate information.</li>
+                        <li>To request a refund, contact us with your Order ID and reason.</li>
+                    </ul>
+                    <p>We aim to resolve all refund requests fairly and promptly.</p>
+                `
+            },
+            disclaimer: {
+                title: 'Disclaimer',
+                content: `
+                    <p><strong>Last updated:</strong> January 2026</p>
+                    <p>WA Account Support is an <strong>independent</strong> service provider. We are not affiliated with, endorsed by, or connected to WhatsApp Inc., Meta Platforms, Inc., or any of its subsidiaries.</p>
+                    <ul style="list-style:disc;padding-left:24px;margin:12px 0;">
+                        <li>We do not claim to be WhatsApp's official support team.</li>
+                        <li>Account reinstatement is <strong>not guaranteed</strong> and is solely determined by WhatsApp.</li>
+                        <li>Our service provides assistance with preparing and submitting review requests.</li>
+                        <li>We do not have access to WhatsApp's internal systems or decision-making processes.</li>
+                        <li>All trademarks, logos, and brands are property of their respective owners.</li>
+                    </ul>
+                    <p>By using our service, you acknowledge that you understand and accept these disclaimers.</p>
+                `
+            }
+        };
+
+        document.getElementById('termsLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            const p = legalPages.terms;
+            openLegal(p.title, p.content);
+        });
+        document.getElementById('privacyLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            const p = legalPages.privacy;
+            openLegal(p.title, p.content);
+        });
+        document.getElementById('refundLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            const p = legalPages.refund;
+            openLegal(p.title, p.content);
+        });
+        document.getElementById('disclaimerLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            const p = legalPages.disclaimer;
+            openLegal(p.title, p.content);
+        });
+
+        // ============================================================
+        //  SCROLL REVEAL (Intersection Observer)
+        // ============================================================
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+
+        // ============================================================
+        //  HEADER SCROLL SHADOW
+        // ============================================================
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            header.classList.toggle('scrolled', window.scrollY > 20);
+        });
+
+        // ============================================================
+        //  ACTIVE NAV LINK
+        // ============================================================
+        const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(section => {
+                const top = section.offsetTop - 120;
+                if (window.scrollY >= top) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+            });
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        goToStep(1);
+        console.log('WA Account Support — Independent service. Not affiliated with WhatsApp or Meta.');
+        console.log('For production: integrate a legitimate payment gateway and backend API.');
+    </script>
+
+</body>
+</html>
